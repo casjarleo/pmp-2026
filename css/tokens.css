@@ -1,0 +1,4 @@
+/* Tokens heredados del look & feel ITIL v5.2 (contraste revisado). Sin fuentes remotas. */
+:root{--font:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+--bg:#0d1117;--bg2:#161b22;--bg3:#21262d;--border:#30363d;--txt:#c9d1d9;--muted:#9da7b3;--blue:#58a6ff;--green:#2ea043;--red:#f85149;--orange:#f0883e;--purple:#bc8cff;--pink:#f778ba;--teal:#2ea98f;--selbg:#1c2333;--okbg:#0d2818;--errbg:#2d1215;--warnbg:#3a2a12}
+body.light{--bg:#f0f2f5;--bg2:#fff;--bg3:#e4e7eb;--border:#d0d7de;--txt:#1f2328;--muted:#57606a;--blue:#0969da;--green:#1a7f37;--red:#cf222e;--orange:#9a6700;--purple:#8250df;--pink:#bf3989;--teal:#1a7f5a;--selbg:#ddf4ff;--okbg:#dafbe1;--errbg:#ffebe9;--warnbg:#fff8c5}

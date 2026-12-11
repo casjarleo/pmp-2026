@@ -1,0 +1,25 @@
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font);background:var(--bg);color:var(--txt);min-height:100vh;line-height:1.45;transition:background .3s,color .3s}
+.container{max-width:760px;margin:0 auto;padding:0 20px 20px}
+.top-bar{position:sticky;top:0;z-index:100;background:var(--bg);padding:14px 0 8px;border-bottom:1px solid var(--border)}
+.header-row{display:flex;align-items:center;margin:0 0 10px}
+h1{font-size:1.5em;color:var(--blue);flex:1;text-align:center}
+h2{color:var(--blue);margin:16px 0 10px}h3,h4{color:var(--muted);margin:6px 0 10px}h4{font-size:1.17em}
+nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+nav button{background:var(--bg3);color:var(--txt);border:2px solid var(--border);padding:8px 14px;border-radius:8px;cursor:pointer;font:inherit;font-size:.9em}
+nav button:hover,nav button.active{background:var(--green);border-color:var(--green);color:#fff}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;z-index:999;background:var(--bg2);padding:8px}
+.muted{color:var(--muted)}.small{font-size:.85em}.center{text-align:center;margin:18px 0}.ok{color:var(--green)}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.9em}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--bg3)}th{color:var(--blue)}
+code{background:var(--bg3);padding:2px 6px;border-radius:4px}
+.ver{text-align:center;color:var(--muted);font-size:.8em;margin-top:40px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:600px){h1{font-size:1.15em}nav button{padding:6px 9px;font-size:.8em}}
+
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+button,select,input{min-height:44px}main{min-height:55vh}[hidden]{display:none!important}
+@media (forced-colors:active){.bar-fill,.progress-bar,.chart-bar{forced-color-adjust:none}.opt.selected,.q-dot.current{outline:3px solid Highlight}.badge{border:1px solid CanvasText}}
+/* v1.10.4: during an exam on small screens, hide the main navigation and shrink the title: more room for the question and no accidental exits */
+@media(max-width:700px){body.in-exam #nav{display:none}body.in-exam #mainTitle{font-size:1em}body.in-exam .top-bar{padding-top:6px;padding-bottom:6px}}

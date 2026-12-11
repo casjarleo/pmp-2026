@@ -1,0 +1,7 @@
+import { DOMAINS } from "../config/eco-config.js";
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+// v1.10.4: an attempt counts only if at least MIN_FRESH_PCT % of its questions were new to the user; older attempts without the figure (before v1.10.4) still count.
+export const MIN_FRESH_PCT=50;
+export const freshEnough=e=>e.freshPct==null||e.freshPct>=MIN_FRESH_PCT;
+export const eligibleAttempt=e=>["mock","full"].includes(e.mode)&&!e.bankLimited&&!e.draftsIncluded&&!e.unreviewedIncluded&&freshEnough(e);
+export function assessReadiness(history,settings){const cfg=settings.readiness,eligible=history.filter(eligibleAttempt),recent=eligible.slice(-cfg.consecutiveMocks),scores=recent.map(e=>e.pct);const enough=recent.length>=cfg.consecutiveMocks,each=enough&&scores.every(x=>x>=cfg.minEachMock),mean=avg(scores),meanOk=enough&&mean>=cfg.minAverage;const domains=DOMAINS.map(d=>{let c=0,n=0;recent.forEach(e=>{c+=e.byDomain?.[d.id]?.c||0;n+=e.byDomain?.[d.id]?.n||0});return{id:d.id,c,n,pct:n?Math.round(c/n*100):null,ok:n>0&&c/n*100>=cfg.minDomain};});const domainsOk=enough&&domains.every(d=>d.ok),checks={enough,each,mean:meanOk,domains:domainsOk};return{ready:Object.values(checks).every(Boolean),eligible:eligible.length,excluded:history.filter(e=>["mock","full"].includes(e.mode)&&!eligibleAttempt(e)).length,staleExcluded:history.filter(e=>["mock","full"].includes(e.mode)&&!freshEnough(e)).length,recent,scores,average:Math.round(mean),domains,checks,cfg};}
