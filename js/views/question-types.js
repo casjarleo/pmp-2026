@@ -1,0 +1,18 @@
+import { h } from "../ui/dom.js";
+import { text, parseCalculation } from "../core/question-model.js";
+import { t, loc } from "../config/i18n.js";
+const LETTERS="ABCDEF";
+export function renderControl(q,it,onChange,locked=false,showFeedback=false){
+ if(["single","multiple","case"].includes(q.type))return choices(q,it,onChange,locked,showFeedback);
+ if(q.type==="matching")return matching(q,it,onChange,locked);
+ if(q.type==="ordering")return ordering(q,it,onChange,locked);
+ if(q.type==="calculation")return calculation(q,it,onChange,locked);
+ if(q.type==="hotspot")return hotspot(q,it,onChange,locked,showFeedback);
+ return h("p",{class:"warn-note"},`Unsupported type: ${q.type}`);
+}
+function choices(q,it,onChange,locked,fb){const opts=text(q,"options").value,multi=q.type==="multiple";return h("div",{class:"opts",role:multi?"group":"radiogroup"},it.order.map((orig,i)=>{const sel=it.selected?.includes(orig);let c="opt"+(sel?" selected":"");if(fb){if(q.answer.includes(orig))c+=" correct";else if(sel)c+=" wrong";}return h("button",{class:c,type:"button",role:multi?"checkbox":"radio","aria-checked":String(!!sel),disabled:locked,onclick:()=>{let v;if(multi){const s=new Set(it.selected||[]);s.has(orig)?s.delete(orig):s.add(orig);v=[...s];}else v=[orig];onChange(v);}},h("span",{class:"letter"},LETTERS[i]),h("span",{},opts[orig]));}));}
+function matching(q,it,onChange,locked){const L=loc(q.match.left),R=loc(q.match.right),v=it.selected||Array(L.length).fill(null);return h("div",{class:"matching"},L.map((x,i)=>h("label",{class:"match-row"},h("span",{},x),h("span",{"aria-hidden":"true"},"→"),h("select",{"aria-label":x,disabled:locked,onchange:e=>{const n=v.slice();n[i]=e.target.value===""?null:+e.target.value;onChange(n);}},h("option",{value:"",selected:v[i]==null},"—"),R.map((r,j)=>h("option",{value:j,selected:v[i]===j},r))))));}
+function ordering(q,it,onChange,locked){const opts=text(q,"options").value,v=it.selected||it.order;return h("div",{class:"ordering"},v.map((orig,i)=>h("div",{class:"order-row"},h("span",{class:"order-num"},i+1),h("span",{},opts[orig]),h("button",{type:"button",disabled:locked||i===0,"aria-label":t("moveUp"),onclick:()=>move(v,i,-1,onChange)},"↑"),h("button",{type:"button",disabled:locked||i===v.length-1,"aria-label":t("moveDown"),onclick:()=>move(v,i,1,onChange)},"↓"))));}
+function move(v,i,d,cb){const n=v.slice(),j=i+d;[n[i],n[j]]=[n[j],n[i]];cb(n);}
+function calculation(q,it,onChange,locked){return h("div",{class:"calc-box"},q.formula&&h("code",{},q.formula),h("label",{},h("span",{},"Answer"),h("div",{},h("input",{"aria-label":"Numeric answer",type:"text",inputmode:"decimal",autocomplete:"off",value:it.selected?.[0]??"",disabled:locked,oninput:e=>{const v=e.target.value;onChange([v]);const b=document.querySelector("button.btn-blue");if(b)b.disabled=!Number.isFinite(parseCalculation(v));}}),q.unit&&h("span",{class:"unit"},q.unit)),h("small",{class:"calc-help"},"You may use a decimal point. Example: 95.8")));}
+function hotspot(q,it,onChange,locked,fb){const points=q.visual.hotspots,max=Math.max(...points.map(x=>x.value)),selected=it.selected?.[0];return h("div",{class:"chart",role:"group","aria-label":loc(q.visual.title)},h("h4",{},loc(q.visual.title)),h("div",{class:"chart-bars"},points.map(x=>{let c="chart-item"+(selected===x.id?" selected":"");if(fb&&q.answer[0]===x.id)c+=" correct";return h("button",{class:c,type:"button",disabled:locked,onclick:()=>onChange([x.id]),"aria-pressed":String(selected===x.id)},h("span",{class:"chart-value"},x.value),h("span",{class:"chart-bar",style:{height:Math.round(x.value/max*130)+"px"}}),h("small",{},loc(x.label)));})));}
