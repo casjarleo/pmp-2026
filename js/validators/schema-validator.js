@@ -4,6 +4,8 @@ import { scenarioProblems } from "../core/scenario.js";
 
 // v2.0.0-en: English-only schema. Every text field is { en: ... }; Spanish fields are neither required nor read.
 const ID_RE = /^[A-Z0-9]{2,6}-[A-Z0-9.-]{2,24}$/;
+// v2.13.0-en: options keep the minus sign (PES9-14: "CV = -$10,000" vs "CV = $10,000" are different options).
+const normOpt = s => String(s || "").toLowerCase().replace(/[^a-z0-9 \-]/g, " ").replace(/\s+/g, " ").trim();
 const norm = s => String(s || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
 const UNREVIEWED = new Set(["draft", "validated"]), DIFFICULTY = new Set(["foundation", "application", "advanced"]);
 const OPTIONLESS = new Set(["matching", "calculation", "hotspot"]);
@@ -41,7 +43,7 @@ export function validateQuestion(q) {
   if (!OPTIONLESS.has(q.type)) {
     if (!Array.isArray(en) || en.length < 3) push(E, "options", "invalid options.en");
     else {
-      if (new Set(en.map(norm)).size !== en.length) push(E, "options-dup", "duplicate options");
+      if (new Set(en.map(normOpt)).size !== en.length) push(E, "options-dup", "duplicate options");
       const ans = q.answer;
       if (!Array.isArray(ans) || !ans.length || ans.some(i => !Number.isInteger(i) || i < 0 || i >= en.length)) push(E, "answer", "answer out of range");
       if (q.type === "single" && en.length !== 4) push(E, "options-count", "single requires 4 options");

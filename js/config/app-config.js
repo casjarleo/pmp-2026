@@ -1,5 +1,5 @@
 // Global configuration. APP_VERSION is written by tools/sync.mjs from package.json "version" (also CACHE_VERSION in sw.js).
-export const APP_VERSION = "2.12.0-en";
+export const APP_VERSION = "2.13.0-en";
 // Numeric part of the release (e.g. "1.8.67"): shown in the footer and in the Info title; it follows APP_VERSION automatically.
 export const APP_VERSION_NUMERIC = APP_VERSION.split("-")[0];
 // v2.0.0-en: new namespace. The English-only app with a new bank starts with clean progress; data of the bilingual 900/924-question
