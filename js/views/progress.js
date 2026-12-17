@@ -17,5 +17,5 @@ export function questionProgress(ctx) {
     }));
   const legend = h("div", { class: "qp-legend", role: "group", "aria-label": t("qpTitle") },
     PROGRESS_STATUSES.map(s => h("span", { class: "qp-key" }, h("span", { class: "qp-swatch qp-" + s, "aria-hidden": "true" }), `${counts[s]} ${t(NAME[s])}`)));
-  return [h("h3", { class: "sec-title" }, t("qpTitle")), legend, grid, h("p", { class: "muted small qp-rule" }, t("qpRule"))];
+  return [h("h3", { class: "sec-title" }, t("qpTitle")), legend, h("p", { class: "muted small qp-rule" }, t("qpRule")), grid];
 }

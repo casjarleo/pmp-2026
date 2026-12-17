@@ -76,14 +76,14 @@ details summary{cursor:pointer;font-weight:600}.issues-err summary{color:var(--r
 /* v1.8.67: History cards (Trend, Domain Performance), Question Progress and the Clear / Reset Stats actions */
 .chart-card{padding:26px 30px}.card-title{display:flex;align-items:center;gap:10px;font-size:1.45em;margin:0 0 16px;color:var(--blue)}.card-title-muted{color:var(--muted)}
 .dp-row{margin:14px 0}.dp-label{font-weight:600;margin-bottom:6px}.bar-thick{height:16px;border-radius:8px}.bar-thick .bar-fill{border-radius:8px}.dp-pct{text-align:right;font-weight:700;margin-top:6px}
-.qp-grid{list-style:none;padding:0;margin:12px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:4px}
-.qp-cell{display:grid;place-items:center;height:24px;border-radius:5px;background:var(--bg3);border:1px solid var(--border);color:var(--muted);font-size:.65em;font-weight:600;line-height:1}
-.qp-cell.qp-mastered,.qp-swatch.qp-mastered{background:var(--green);border-color:var(--green);color:#fff}.qp-cell.qp-progress,.qp-swatch.qp-progress{background:var(--orange);border-color:var(--orange);color:#fff}.qp-cell.qp-weak,.qp-swatch.qp-weak{background:var(--red);border-color:var(--red);color:#fff}
-.qp-cell.qp-mastered,.qp-cell.qp-progress,.qp-cell.qp-weak{font-weight:700}
-.qp-legend{display:flex;flex-wrap:wrap;gap:8px 26px;margin:8px 0 4px}.qp-key{display:inline-flex;align-items:center}.qp-swatch{display:inline-block;width:22px;height:22px;border-radius:5px;background:var(--bg3);border:1px solid var(--border);margin-right:8px}.qp-rule{margin:6px 0 0}
+.qp-grid{list-style:none;padding:0;margin:6px 0 0;display:grid;grid-template-columns:repeat(auto-fill,24px);justify-content:space-between;gap:2px}
+.qp-cell{display:grid;place-items:center;width:24px;height:24px;padding:0;margin:0;border-radius:50%;background:none;border:1px solid var(--border);color:var(--muted);font-size:.65em;font-weight:600;line-height:1;letter-spacing:-.03em}
+.qp-cell.qp-mastered{color:var(--green)}.qp-cell.qp-progress{color:var(--orange)}.qp-cell.qp-weak{color:var(--red)}.qp-swatch.qp-mastered{background:var(--green);border-color:var(--green)}.qp-swatch.qp-progress{background:var(--orange);border-color:var(--orange)}.qp-swatch.qp-weak{background:var(--red);border-color:var(--red)}
+.qp-cell.qp-mastered,.qp-cell.qp-progress,.qp-cell.qp-weak{font-weight:800;border-color:currentColor}
+.qp-legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin:6px 0 2px}.qp-key{display:inline-flex;align-items:center}.qp-swatch{display:inline-block;width:14px;height:14px;border-radius:50%;background:none;border:1px solid var(--border);margin-right:6px}.qp-rule{margin:2px 0 0}
 .hist-actions{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin:34px 0 70px}.btn-xl{padding:24px 44px;font-size:1.3em;border-radius:12px;font-weight:700;margin:0}.btn:disabled{opacity:.45;cursor:not-allowed}
-@media(max-width:600px){.chart-card{padding:18px}.card-title{font-size:1.2em}.qp-grid{grid-template-columns:repeat(auto-fill,minmax(28px,1fr));gap:3px}.btn-xl{padding:16px 22px;font-size:1.1em}.hist-actions{gap:12px}}
-@media (forced-colors:active){.qp-cell.qp-mastered,.qp-cell.qp-progress,.qp-cell.qp-weak,.qp-swatch,.trend-bar{forced-color-adjust:none}}
+@media(max-width:600px){.chart-card{padding:18px}.card-title{font-size:1.2em}.qp-grid{grid-template-columns:repeat(auto-fill,24px);gap:2px}.btn-xl{padding:16px 22px;font-size:1.1em}.hist-actions{gap:12px}}
+@media (forced-colors:active){.qp-cell,.qp-swatch,.trend-bar{forced-color-adjust:none}}
 /* v1.8.68: Info screen (header card, Features, Keyboard Shortcuts, bank audit) */
 .info-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:30px 36px;margin:18px 0}
 .info-hero{text-align:center;padding:34px 36px 30px}.info-hero .hero{font-size:3.4em;line-height:1;margin-bottom:6px}

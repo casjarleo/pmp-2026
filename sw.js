@@ -1,5 +1,5 @@
 // Offline app shell. CACHE_VERSION is written by tools/sync.mjs from package.json "version".
-const CACHE_VERSION = "pmp26-2.14.0-en";
+const CACHE_VERSION = "pmp26-2.14.1-en";
 const ASSETS = [
   "./", "./index.html", "./manifest.json", "./assets/icon.svg", "./assets/icon-192.png", "./assets/icon-512.png", "./assets/maskable-512.png",
   "./css/tokens.css", "./css/base.css", "./css/components.css",
